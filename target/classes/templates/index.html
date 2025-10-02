@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Biblioteca Comunitária</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header>
+    <h1>Biblioteca Comunitária</h1>
+    <nav>
+        <a th:href="@{/books}">Livros</a>
+        <a th:href="@{/users}">Usuários</a>
+        <a th:href="@{/loans}">Empréstimos</a>
+    </nav>
+</header>
+<div class="container">
+    <h2>Bem-vindo à Biblioteca Comunitária</h2>
+    <p>Utilize o menu acima para gerenciar livros, usuários e empréstimos.</p>
+</div>
+</body>
+</html>

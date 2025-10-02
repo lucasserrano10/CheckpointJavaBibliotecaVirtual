@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Empréstimos</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header>
+    <h1>Biblioteca Comunitária</h1>
+    <nav>
+        <a th:href="@{/books}">Livros</a>
+        <a th:href="@{/users}">Usuários</a>
+        <a th:href="@{/loans}">Empréstimos</a>
+    </nav>
+</header>
+<div class="container">
+    <h2>Empréstimos Ativos</h2>
+    <a th:href="@{/loans/new}" class="btn">Registrar Novo Empréstimo</a>
+    <table>
+        <thead>
+        <tr>
+            <th>Livro</th>
+            <th>Usuário</th>
+            <th>Data de Retirada</th>
+            <th>Data Prevista de Devolução</th>
+            <th>Ações</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="loan : ${loans}">
+            <td th:text="${loan.book.title}"></td>
+            <td th:text="${loan.user.name}"></td>
+            <td th:text="${#temporals.format(loan.loanDate, 'dd/MM/yyyy')}"></td>
+            <td th:text="${#temporals.format(loan.returnDate, 'dd/MM/yyyy')}"></td>
+            <td>
+                <a th:href="@{/loans/return/{id}(id=${loan.id})}" class="btn" onclick="return confirm('Confirmar devolução do livro?')">Devolver</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
